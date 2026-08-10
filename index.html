@@ -1,1 +1,312 @@
-<h1>Hello World</h1>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nahan | AI Agent &amp; Infra</title>
+<meta name="description" content="Nahan — AI Agent and Infrastructure engineering. 个人主页。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #1a1a1a;
+    --ink-soft: #555555;
+    --ink-faint: #999999;
+    --line: #e4e4e4;
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", "STSong", "华文宋体", serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- 语言切换按钮 ---------- */
+  .lang-btn {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 10;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--ink-soft);
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    padding: 4px 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+  .lang-btn:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  /* ---------- 头部 ---------- */
+  header {
+    padding: 120px 0 40px;
+  }
+  .name {
+    font-size: 42px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .role {
+    margin-top: 10px;
+    font-size: 17px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+  .tagline {
+    margin-top: 22px;
+    max-width: 580px;
+    color: var(--ink-soft);
+    font-size: 15.5px;
+  }
+
+  /* ---------- 区块 ---------- */
+  section {
+    padding: 36px 0 12px;
+  }
+  .sec-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .sec-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .sec-body { padding-bottom: 20px; }
+
+  /* ---------- 教育（占位） ---------- */
+  .placeholder {
+    color: var(--ink-faint);
+    font-size: 14.5px;
+    font-style: normal;
+    letter-spacing: 0.05em;
+  }
+
+  /* ---------- 技能 ---------- */
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 0;
+  }
+  .skill-item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    width: 50%;
+    padding-right: 16px;
+    font-size: 15px;
+  }
+  .skill-item .dot {
+    color: var(--ink-faint);
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  @media (max-width: 560px) {
+    .skill-item { width: 100%; }
+  }
+
+  /* ---------- 项目（占位） ---------- */
+  .projects-note {
+    color: var(--ink-faint);
+    font-size: 14.5px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ---------- 联系 ---------- */
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+  }
+  .contact-links a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2px;
+    font-size: 15px;
+    transition: border-color 0.2s ease;
+  }
+  .contact-links a:hover {
+    border-bottom-color: var(--ink);
+  }
+
+  /* ---------- 页脚 ---------- */
+  footer {
+    margin-top: 60px;
+    padding: 28px 0 48px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-faint);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 560px) {
+    header { padding: 90px 0 30px; }
+    .name { font-size: 32px; }
+    .container { padding: 0 22px; }
+    .lang-btn { top: 14px; right: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+
+<div class="container">
+  <header>
+    <h1 class="name" data-i18n="name">Nahan</h1>
+    <p class="role" data-i18n="role">AI Agent · Infra 工程方向</p>
+    <p class="tagline" data-i18n="tagline">关注大模型应用与基础设施的工程落地，动手实践多于纸上谈兵。</p>
+  </header>
+
+  <main>
+    <section id="education">
+      <h2 class="sec-title" data-i18n="edu_title">教育背景</h2>
+      <div class="sec-body">
+        <p class="placeholder" data-i18n="edu_placeholder">— 待补充 —</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="sec-title" data-i18n="skills_title">技能</h2>
+      <div class="sec-body">
+        <div class="skills">
+          <div class="skill-item"><span class="dot">·</span><span data-i18n="skill_1">Python 编程</span></div>
+          <div class="skill-item"><span class="dot">·</span><span data-i18n="skill_2">机器学习（scikit-learn 实战）</span></div>
+          <div class="skill-item"><span class="dot">·</span><span data-i18n="skill_3">AI Agent 应用开发</span></div>
+          <div class="skill-item"><span class="dot">·</span><span data-i18n="skill_4">Git / GitHub 工作流</span></div>
+          <div class="skill-item"><span class="dot">·</span><span data-i18n="skill_5">LLM API 集成（DeepSeek 等）</span></div>
+          <div class="skill-item"><span class="dot">·</span><span data-i18n="skill_6">AI 工具链（Hermes Agent 等）</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="sec-title" data-i18n="projects_title">项目</h2>
+      <div class="sec-body">
+        <p class="projects-note" data-i18n="projects_placeholder">— 整理中，敬请期待 —</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="sec-title" data-i18n="contact_title">联系方式</h2>
+      <div class="sec-body">
+        <div class="contact-links">
+          <a href="https://github.com/nahanhhan" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:user@example.com" data-i18n-attr="contact_email" data-i18n="contact_email">邮箱（待填）</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span data-i18n="footer_rights">© 2026 Nahan</span>
+    <span data-i18n="footer_update">最近更新 · 2026年8月</span>
+  </footer>
+</div>
+
+<script>
+  /* ================= i18n 字典 ================= */
+  const I18N = {
+    zh: {
+      name: "Nahan",
+      role: "AI Agent · Infra 工程方向",
+      tagline: "关注大模型应用与基础设施的工程落地，动手实践多于纸上谈兵。",
+      edu_title: "教育背景",
+      edu_placeholder: "— 待补充 —",
+      skills_title: "技能",
+      skill_1: "Python 编程",
+      skill_2: "机器学习（scikit-learn 实战）",
+      skill_3: "AI Agent 应用开发",
+      skill_4: "Git / GitHub 工作流",
+      skill_5: "LLM API 集成（DeepSeek 等）",
+      skill_6: "AI 工具链（Hermes Agent 等）",
+      projects_title: "项目",
+      projects_placeholder: "— 整理中，敬请期待 —",
+      contact_title: "联系方式",
+      contact_email: "邮箱（待填）",
+      footer_rights: "© 2026 Nahan",
+      footer_update: "最近更新 · 2026年8月"
+    },
+    en: {
+      name: "Nahan",
+      role: "AI Agent · Infrastructure Engineering",
+      tagline: "Focused on engineering practice of LLM applications and infrastructure — more hands-on building than talking.",
+      edu_title: "Education",
+      edu_placeholder: "— To be added —",
+      skills_title: "Skills",
+      skill_1: "Python Programming",
+      skill_2: "Machine Learning (scikit-learn)",
+      skill_3: "AI Agent Application Development",
+      skill_4: "Git / GitHub Workflow",
+      skill_5: "LLM API Integration (DeepSeek, etc.)",
+      skill_6: "AI Toolchains (Hermes Agent, etc.)",
+      projects_title: "Projects",
+      projects_placeholder: "— Coming soon —",
+      contact_title: "Contact",
+      contact_email: "Email (TBD)",
+      footer_rights: "© 2026 Nahan",
+      footer_update: "Last updated · Aug 2026"
+    }
+  };
+
+  /* ================= 切换逻辑 ================= */
+  const btn = document.getElementById("langBtn");
+  let current = localStorage.getItem("lang") || (navigator.language.startsWith("zh") ? "zh" : "en");
+
+  function applyLang(lang) {
+    current = lang;
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      el.textContent = I18N[lang][el.dataset.i18n];
+    });
+    btn.textContent = lang === "zh" ? "EN" : "中";
+    localStorage.setItem("lang", lang);
+  }
+
+  function toggleLang() {
+    applyLang(current === "zh" ? "en" : "zh");
+  }
+
+  applyLang(current);
+</script>
+</body>
+</html>
